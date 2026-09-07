@@ -462,17 +462,16 @@ export const ModelDump = ({ filteredProviders }: { filteredProviders?: ProviderN
 			const hasOverrides = !!settingsState.overridesOfModel?.[providerName]?.[modelName]
 
 			return <div key={`${modelName}${providerName}`}
-				className={`flex items-center justify-between gap-4 hover:bg-black/10 dark:hover:bg-gray-300/10 py-1 px-3 rounded-sm overflow-hidden cursor-default truncate group
-				`}
+				className="flex items-center justify-between gap-4 hover:bg-black/10 dark:hover:bg-gray-300/10 py-1 px-3 rounded-sm cursor-default group"
 			>
 				{/* left part is width:full */}
-				<div className={`flex flex-grow items-center gap-4`}>
-					<span className='w-full max-w-32'>{isNewProviderName ? providerTitle : ''}</span>
-					<span className='w-fit max-w-[400px] truncate'>{modelName}</span>
+				<div className="flex flex-1 min-w-0 items-center gap-4">
+					<span className='w-full max-w-32 shrink-0'>{isNewProviderName ? providerTitle : ''}</span>
+					<span className='min-w-0 truncate' title={modelName}>{modelName}</span>
 				</div>
 
 				{/* right part is anything that fits */}
-				<div className="flex items-center gap-2 w-fit">
+				<div className="flex items-center gap-2 shrink-0">
 
 					{/* Advanced Settings button (gear). Hide entirely when provider/model disabled. */}
 					{disabled ? null : (
